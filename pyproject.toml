@@ -68,6 +68,7 @@ marc21-catalogue = "invenio_catalogue_marc21.records.jsonschemas"
 
 [project.optional-dependencies]
 tests = [
+  "decorator>=5.0.0",
   "invenio-app>=3.0.0",
   "invenio-previewer>=4.0.0",
   "invenio-search[opensearch2]>=3.0.0",

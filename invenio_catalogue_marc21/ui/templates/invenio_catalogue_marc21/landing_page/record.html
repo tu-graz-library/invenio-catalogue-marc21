@@ -2,34 +2,9 @@
     SPDX-FileCopyrightText: 2024-2026 Graz University of Technology.
     SPDX-License-Identifier: MIT
 #}
-
-{%- extends config.MARC21_CATALOGUE_BASE_TEMPLATE %}
-
-{%- from "invenio_records_marc21/landing_page/macros/detail.html" import record_detail %}
-
-{%- set metadata = record_ui["ui"]["metadata"] %}
-
-{%- block head_meta %}
-    {# to not run this block #}
-{%- endblock head_meta %}
-
-{%- block page_header %}
-    <header>
-        <nav>
-            {%- block navbar_header %}
-                {%- include "invenio_override/navbar.html" %}
-            {%- endblock navbar_header %}
-        </nav>
-    </header>
-{%- endblock page_header %}
-
-{%- block record_files -%}
-    <div style="margin-top: 40px;">{%- include "invenio_records_marc21/landing_page/helpers/files.html" %}</div>
-{%- endblock record_files -%}
-
+{%- extends "invenio_records_marc21/landing_page/record.html" %}
 {% block record_sidebar %}
-    {%- include "invenio_app_rdm/records/details/side_bar/metrics.html" %}
-
+    {{ super() }}
     <div class="four wide computer sixteen wide tablet column">
         {% if root["pid"] %}
             {% if root["pid"] != parent["pid"] %}
@@ -43,11 +18,10 @@
     </div>
     </div>
 {% endblock record_sidebar %}
-
 {%- block javascript %}
     {{ super() }}
 {%- endblock javascript %}
-
-{%- block record_jsonld %}
-    {# to not run this block #}
-{%- endblock record_jsonld %}
+{%- block css %}
+    {{ super() }}
+    {{ webpack['invenio-catalogue-marc21-theme.css'] }}
+{%- endblock css %}
